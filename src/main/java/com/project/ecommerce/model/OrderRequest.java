@@ -8,6 +8,8 @@ public class OrderRequest {
     private String razorpay_payment_id;
     private String razorpay_order_id;
     private String razorpay_signature;
+    private String shippingAddress;
+    private String contactPhone;
 
     public Map<String, Integer> getProductQuantities() {
         return productQuantities;
@@ -38,5 +40,17 @@ public class OrderRequest {
     }
     public void setRazorpay_signature(String razorpay_signature) {
         this.razorpay_signature = razorpay_signature;
+    }
+    public String getShippingAddress() {
+        return shippingAddress;
+    }
+    public void setShippingAddress(String shippingAddress) {
+        this.shippingAddress = shippingAddress;
+    }
+    public String getContactPhone() {
+        return contactPhone;
+    }
+    public void setContactPhone(String contactPhone) {
+        this.contactPhone = contactPhone;
     }
 }

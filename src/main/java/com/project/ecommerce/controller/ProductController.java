@@ -37,9 +37,19 @@ public class ProductController {
         return ResponseEntity.ok(productService.addProduct(product, userId));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> updateProduct(
+            @PathVariable String id,
+            @RequestBody Product product,
+            @RequestHeader(value = "X-User-Id", required = false) String userId) {
+        return ResponseEntity.ok(productService.updateProduct(id, product, userId));
+    }
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProduct(@PathVariable String id) {
-        productService.deleteProduct(id);
+    public ResponseEntity<Void> deleteProduct(
+            @PathVariable String id,
+            @RequestHeader(value = "X-User-Id", required = false) String userId) {
+        productService.deleteProduct(id, userId);
         return ResponseEntity.noContent().build();
     }
 }

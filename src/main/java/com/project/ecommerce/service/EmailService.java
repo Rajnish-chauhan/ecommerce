@@ -71,6 +71,7 @@ public class EmailService {
             mailSender.send(message);
         } catch (Exception e) {
             System.err.println("Error sending Registration OTP Email: " + e.getMessage());
+            throw new IllegalStateException("Unable to send verification email right now. Please try again later.", e);
         }
     }
 
@@ -84,7 +85,9 @@ public class EmailService {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setFrom(senderEmail);
             message.setTo(adminEmail);
-            message.setReplyTo(userEmail);
+            if (userEmail != null && !userEmail.isBlank()) {
+                message.setReplyTo(userEmail);
+            }
             message.setSubject("New Order Notification: Order #" + orderId);
 
             String emailBody = "Hello Admin,\n\n"

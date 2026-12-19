@@ -18,11 +18,20 @@ public class PaymentService {
     @Value("${razorpay.key.secret:${RAZORPAY_KEY_SECRET:${RAZORPAY_SECRET_PROD:${RAZORPAY_SECRET_TEST:dummy_secret}}}}")
     private String razorpaySecret;
 
-    public String createRazorpayOrder(int amountInRupees) throws RazorpayException {
+    public String getRazorpayKeyId() {
+        return razorpayId;
+    }
+
+    public String createRazorpayOrder(double amountInRupees) throws RazorpayException {
+        long amountInPaise = Math.round(amountInRupees * 100.0);
+        if (amountInPaise <= 0) {
+            throw new IllegalArgumentException("Order amount must be greater than zero.");
+        }
+
         RazorpayClient client = new RazorpayClient(razorpayId, razorpaySecret);
 
         JSONObject orderRequest = new JSONObject();
-        orderRequest.put("amount", amountInRupees * 100);
+        orderRequest.put("amount", amountInPaise);
         orderRequest.put("currency", "INR");
         orderRequest.put("receipt", "txn_" + System.currentTimeMillis());
 

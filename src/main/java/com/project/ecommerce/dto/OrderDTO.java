@@ -11,6 +11,9 @@ public class OrderDTO {
     private Date orderDate;
     private String userName;
     private String email;
+    private String paymentMethod;
+    private String shippingAddress;
+    private String contactPhone;
     private List<OrderItemDTO> orderItems;
 
     public OrderDTO(String id, double totalAmount, String status, Date orderDate, String userName, String email, List<OrderItemDTO> orderItems) {
@@ -43,6 +46,12 @@ public class OrderDTO {
     public void setUserName(String userName) { this.userName = userName; }
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+    public String getPaymentMethod() { return paymentMethod; }
+    public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
+    public String getShippingAddress() { return shippingAddress; }
+    public void setShippingAddress(String shippingAddress) { this.shippingAddress = shippingAddress; }
+    public String getContactPhone() { return contactPhone; }
+    public void setContactPhone(String contactPhone) { this.contactPhone = contactPhone; }
     public List<OrderItemDTO> getOrderItems() { return orderItems; }
     public void setOrderItems(List<OrderItemDTO> orderItems) { this.orderItems = orderItems; }
 }

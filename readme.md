@@ -74,8 +74,8 @@ A modern, high-performance full-stack e-commerce marketplace built with **Java 2
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Backend Framework** | Java 21, Spring Boot 3.x, Spring Security 6, Spring Data MongoDB |
-| **Frontend Framework** | React 18, Vite, Tailwind CSS, React Router DOM (HashRouter) |
+| **Backend Framework** | Java 21, Spring Boot 4.x, Spring Security, Spring Data MongoDB |
+| **Frontend Framework** | React 19, Vite 7, Tailwind CSS v4, shadcn/ui components, React Router DOM (BrowserRouter) |
 | **State Management** | React Context API (`AuthContext`, `CartContext`, `ToastContext`, `SearchContext`) |
 | **Database** | MongoDB Atlas / Local MongoDB Cluster |
 | **Payment Gateway** | Razorpay REST API & SDK |
@@ -109,6 +109,7 @@ A modern, high-performance full-stack e-commerce marketplace built with **Java 2
 | `GET` | `/products/all` | Fetch complete catalog items | Public |
 | `GET` | `/products/{id}` | Fetch individual product details | Public |
 | `POST` | `/products/add` | Insert new inventory item | Admin Only |
+| `PUT` | `/products/{id}` | Update existing product item | Admin Only |
 | `DELETE` | `/products/{id}` | Delete product item | Admin Only |
 
 ### Payments & Orders (`/api/payment` & `/orders`)
@@ -118,6 +119,8 @@ A modern, high-performance full-stack e-commerce marketplace built with **Java 2
 | `POST` | `/orders/place/{userId}` | Validate signature and save order | Authenticated |
 | `GET` | `/orders/user/{userId}` | Retrieve purchase history for user | Authenticated |
 | `GET` | `/orders/all-orders` | Fetch all platform orders | Admin Only |
+| `PUT` | `/orders/{orderId}/status` | Update order fulfillment status | Admin Only |
+| `POST` | `/orders/admin/create` | Create an order on behalf of a customer | Admin Only |
 
 ---
 
@@ -147,6 +150,9 @@ razorpay.key.secret=${RAZORPAY_SECRET_TEST}
 
 # Client Integration
 api.external-service.url=${FRONTEND_URL_TEST}
+
+# Admin Role Allowlist (comma-separated emails)
+admin.emails=${ADMIN_EMAILS:admin@example.com,rc303604@gmail.com}
 ```
 
 ### Frontend Configuration (`.env`)

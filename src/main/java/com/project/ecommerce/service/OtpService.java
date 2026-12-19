@@ -3,8 +3,8 @@ package com.project.ecommerce.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.security.SecureRandom;
 import java.util.Map;
-import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -12,6 +12,8 @@ public class OtpService {
 
     @Autowired
     private EmailService emailService;
+
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     // 10 minutes OTP validity duration in milliseconds
     private static final long OTP_VALIDITY_DURATION_MS = 10 * 60 * 1000L;
@@ -46,13 +48,18 @@ public class OtpService {
         String normalizedEmail = rawEmail.trim().toLowerCase();
 
         // Generate 6-digit numeric OTP
-        String otp = String.format("%06d", new Random().nextInt(999999));
+        String otp = String.format("%06d", SECURE_RANDOM.nextInt(1_000_000));
         long expiry = System.currentTimeMillis() + OTP_VALIDITY_DURATION_MS;
 
         otpStorage.put(normalizedEmail, new OtpEntry(otp, expiry));
-        System.out.println("Generated OTP for " + normalizedEmail + ": " + otp);
+        System.out.println("Generated OTP for " + normalizedEmail);
 
-        emailService.sendOtpEmail(normalizedEmail, otp);
+        try {
+            emailService.sendOtpEmail(normalizedEmail, otp);
+        } catch (RuntimeException ex) {
+            otpStorage.remove(normalizedEmail);
+            throw ex;
+        }
     }
 
     public boolean verifyOtp(String rawEmail, String rawInputOtp) {

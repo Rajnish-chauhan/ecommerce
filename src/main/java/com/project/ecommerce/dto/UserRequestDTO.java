@@ -19,7 +19,7 @@ public class UserRequestDTO {
     @Size(min = 6, max = 32, message = "Password must be between 6 and 32 characters")
     private String password;
 
-    @Pattern(regexp = "^(\\+91)?[6-9]\\d{9}$", message = "Please provide a valid 10-digit mobile number")
+    @Pattern(regexp = "^$|^\\s*(?:\\+91[\\s-]?)?[6-9]\\d{9}\\s*$", message = "Please provide a valid 10-digit mobile number")
     private String phoneNumber;
 
     private String dob;

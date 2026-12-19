@@ -15,6 +15,7 @@ import java.util.List;
 public class EcommerceApplication {
 
     public static void main(String[] args) {
+        System.setProperty("java.net.preferIPv4Stack", "true");
         SpringApplication.run(EcommerceApplication.class, args);
     }
     @Bean
